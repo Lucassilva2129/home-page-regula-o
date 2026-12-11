@@ -9,6 +9,8 @@
 :root {
     --background-primary: rgb(83, 47, 22);
     --background-secondary: rgb(116, 83, 57);
+    --background-tertiary: rgb(209, 150, 105);
+    --background-quaternary: rgb(255, 255, 255);
 
     --text-primary: #ffffff;
 }
@@ -21,6 +23,8 @@ body {
     color: var(--text-primary);
     width: 100%;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Cabeçalho  */
@@ -55,7 +59,7 @@ a:hover {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
+margin-bottom: 80px;
 }
 
 .name {
@@ -68,8 +72,8 @@ a:hover {
 
 .card {
     display: inline-block;
-    width: 300px;       /*dimensão dos cards*/
-    height: 300px;
+    width: 200px;       /*dimensão dos cards*/
+    height: 200px;
     object-fit: cover;
     border-radius: 15px;
 } 
@@ -77,21 +81,31 @@ a:hover {
 .employee {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: center;     /* configuração da div de cada card, sombra, espaço interno */
     gap: 10px;
-    width: 300px;
-
+    max-width: 300px;
+    background-color: var(--background-tertiary);
+    padding: 5px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 5px var(--background-primary);
+    flex-shrink: 0; /* impede que os cartões sejam comprimidos */
 }
 
 .function {
     text-align: center;
+    margin: 15px;
 }
 
 #carousel {
+    
     display: flex;     /*coteiner com os cards*/
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap:10px;
+    gap:30px;
+    /*Barra de rolagem no eixo-x*/
+    overflow-x: auto;
+    /*Declara a forma de rolagem*/
+    scroll-behavior: smooth;
 }
 
